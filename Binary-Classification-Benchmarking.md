@@ -1,7 +1,17 @@
+----
+title: "FRESA_DEMO"
+author: "José Tamez-Peña"
+date: "April 26, 2019"
+output: 
+  word_document: 
+    toc: yes
+  pdf_document: 
+    fig_caption: yes
+    number_sections: yes
+    toc: yes
+editor_options: 
+  chunk_output_type: console
 ---
-"FRESA_DEMO"
----
-
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(collapse = TRUE, warning = FALSE, message = FALSE,comment = "#>")
 
@@ -15,6 +25,8 @@ library("FRESA.CAD")
 
 ## Data loading and preparation
 
+In this demo, we will use the colon data set from the "rda" package
+
 ```{r}
 # Load the colon data form the rda package
 data(colon,package = "rda")
@@ -25,6 +37,14 @@ Colon$Class <- Colon$Class - 1
 ```
 
 ## Cross-Validation of a QDA classifier
+
+The colon cancer dataset has 62 observations and 2000 features.
+I will cross-validate (CV) a quadratic discriminant analysis (QDA) classifier that predicts the presence of cancer.
+Before estimating the QDA parameters a univariate filter based on the Wilcoxon-test will select the top 15 features. (25% of the 62 samples, with a Pearson correlation lower than 0.95) 
+
+The CV will use 80% of the samples for training, and 20% will be a holdout for validation.
+
+The CV will be repeated 75 times; hence, on average each sample will have 15 estimations.
 
 ```{r, results = "hide", dpi=600, fig.height= 6.0, fig.width= 8.0}
 # Cross validate a QDA classifier using only the top ranked features
@@ -50,6 +70,7 @@ pander::pander(QDAtestStats$ClassMetrics,caption = "Classification Performance",
 
 ```
 
+## Compare the QDA CV with other classifiers
 
 ```{r, results = "hide", dpi=600, fig.height= 8.0, fig.width= 8.0}
 
@@ -62,6 +83,8 @@ par(mfrow = c(1,1),cex = 1.0);
 
 ```
 
+
+## Reporting the results of the Benchmark procedure
 
 ```{r, results = "asis", dpi=600, fig.height= 6.0, fig.width= 8.0}
 #ploting the results
