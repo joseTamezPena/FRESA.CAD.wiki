@@ -1,7 +1,5 @@
 ---
-title: "FRESA_DEMO"
-author: "José Tamez-Peña"
-date: "April 26, 2019"
+"FRESA_DEMO"
 ---
 
 ```{r setup, include=FALSE}
