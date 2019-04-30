@@ -40,9 +40,9 @@ Colon$Class <- Colon$Class - 1
 
 The colon cancer dataset has 62 observations and 2000 features.
 I will cross-validate (CV) a quadratic discriminant analysis (QDA) classifier that predicts the presence of cancer.
-Before estimating the QDA parameters a univariate filter based on the Wilcoxon-test will select the top 15 features. (25% of the 62 samples, with a Pearson correlation lower than 0.95) 
+Before estimating the QDA parameters a univariate filter based on the Wilcoxon-test will select the top 12 features. (25% of 80% of the 62 samples, with a Pearson correlation lower than 0.95) 
 
-The CV will use 80% of the samples for training, and 20% will be a holdout for validation.
+The CV will select 80% of the samples randomly for training, and the other 20% will be a holdout for validation.
 
 The CV will be repeated 75 times; hence, on average each sample will have 15 estimations.
 
@@ -58,6 +58,8 @@ QDAcv <- randomCV(Colon,"Class",
 
 ## Report the cross-validation performance
 
+After CV, we can visuzlize the ROC and extract the test performance:
+
 ```{r, results = "asis", dpi=600, fig.height= 6.0, fig.width= 8.0}
 # Evaluating the test performance of the QDA classifier
 par(mfrow = c(1,1),cex = 1.0);
@@ -71,6 +73,11 @@ pander::pander(QDAtestStats$ClassMetrics,caption = "Classification Performance",
 ```
 
 ## Compare the QDA CV with other classifiers
+
+The QDA CV can be compared to other common classifiers using the FRESA::BinaryBenchmark() function.
+
+The same training and test sets will be used in all classifiers. 
+
 
 ```{r, results = "hide", dpi=600, fig.height= 8.0, fig.width= 8.0}
 
@@ -86,6 +93,9 @@ par(mfrow = c(1,1),cex = 1.0);
 
 ## Reporting the results of the Benchmark procedure
 
+Once done, we can compare the CV test results using the plot() function.
+The plot function also generates summary tables of the CV results.
+
 ```{r, results = "asis", dpi=600, fig.height= 6.0, fig.width= 8.0}
 #ploting the results
 par(mfrow = c(2,1),cex = 1.0)
@@ -95,4 +105,3 @@ pander::pander(prBenchmark$metrics,caption = "Clasifier Performance",round = 4)
 pander::pander(prBenchmark$metrics_filter,caption = "Average Filter Performance",round = 3)
 
 ```
-
